@@ -1,0 +1,10 @@
+.dart_tool/
+.idea/
+.vscode/
+build/
+linux/
+macos/
+windows/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies

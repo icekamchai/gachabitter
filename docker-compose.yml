@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  gachabite-web:
+    build: .
+    container_name: gachabite_dev
+    ports:
+      # แมปพอร์ต 8080 จาก Container ออกมาที่คอมพิวเตอร์ของคุณ
+      - "8080:8080"
+    volumes:
+      # เชื่อมโฟลเดอร์ปัจจุบัน ( . ) เข้ากับโฟลเดอร์ /app ใน Container
+      - .:/app
+    # 2 บรรทัดนี้สำคัญมาก! ทำให้เราพิมพ์ตัว 'r' ใน Terminal เพื่อสั่ง Hot Reload ได้
+    stdin_open: true 
+    tty: true
+    # คำสั่งเริ่มต้นเมื่อเปิด Container: โหลดแพ็กเกจ และรัน Web Server
+    command: >
+      sh -c "flutter pub get && 
+             flutter run -d web-server --web-port 8080 --web-hostname 0.0.0.0"
